@@ -1,0 +1,10 @@
+var numero : Int
+print("Dame un número : ", terminator: "")
+numero = Int(readLine()!)!
+
+if numero % 2 == 0 {
+    print("\(numero) es par")
+}
+else{
+    print("\(numero) no es par")
+}
