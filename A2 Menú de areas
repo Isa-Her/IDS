@@ -1,0 +1,75 @@
+struct Articulo {
+  var nombre: String
+  var cantidad: Int
+}
+
+func registroArticulo() -> Articulo {
+  print("Registrar Articulo")
+  print("Ingresa el nombre:")
+  let nombre = readLine() ?? ""
+
+  print("Ingresa la cantidad:")
+  let cantidad = Int(readLine() ?? "") ?? 0
+
+  return Articulo(nombre: nombre, cantidad: cantidad)
+}
+
+func mostrarListado(articulos: [Articulo]) {
+  print("LISTADO DE ARTICULOS")
+  if articulos.isEmpty {
+    print("No hay articulos registrados.")
+    return
+  }
+
+  for (indice, articulo) in articulos.enumerated() {
+    print("Articulo \(indice + 1): \(articulo.nombre)")
+    print("Cantidad: \(articulo.cantidad)")
+  }
+}
+
+func consultaArticulo(articulos: [Articulo]) {
+  print("Nombre del articulo a consultar:")
+  let nombre = readLine() ?? ""
+  var encontrado = false
+
+  for (indice, articulo) in articulos.enumerated() {
+    if articulo.nombre.lowercased() == nombre.lowercased() {
+      print("Articulo \(indice + 1): \(articulo.nombre)")
+      print("Cantidad: \(articulo.cantidad)")
+      encontrado = true
+      break
+    }
+  }
+
+  if !encontrado {
+    print("Articulo no encontrado.")
+  }
+}
+
+var articulos: [Articulo] = []
+var opcion = 0
+
+repeat {
+  print("*********MENU*********")
+  print("1.- Registro")
+  print("2.- Listado")
+  print("3.- Consulta")
+  print("4.- Salir")
+
+  opcion = Int(readLine() ?? "") ?? 0
+
+  switch opcion {
+  case 1:
+    let nuevoArticulo = registroArticulo()
+    articulos.append(nuevoArticulo)
+    print("*****REGISTRADO*****")
+  case 2:
+    mostrarListado(articulos: articulos)
+  case 3:
+    consultaArticulo(articulos: articulos)
+  case 4:
+    print("SALIR")
+  default:
+    print("OPCION NO VALIDA")
+  }
+} while opcion != 4
