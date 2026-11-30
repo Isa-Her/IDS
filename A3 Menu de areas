@@ -1,0 +1,83 @@
+import Foundation
+
+// Una sola clase que contiene el procedimiento para seleccionar y atender la figura
+class Figura {
+
+  // Procedimiento principal que recibe la figura (opción) por parámetro
+  func atenderFigura(opcion: Int) {
+    switch opcion {
+    case 1:
+      let lado = pedirDato("Introduce el valor del lado: ")
+      let area = calcularArea(lado: lado)
+      print(String(format: "El area del cuadrado es: %.6f\n", area))
+    case 2:
+      let lado1 = pedirDato("Introduce el valor del lado 1: ")
+      let lado2 = pedirDato("Introduce el valor del lado 2: ")
+      let area = calcularArea(lado1: lado1, lado2: lado2)
+      print(String(format: "El area del rectangulo es: %.6f\n", area))
+    case 3:
+      let base = pedirDato("Introduce el valor de la base: ")
+      let altura = pedirDato("Introduce el valor de la altura: ")
+      let area = calcularArea(base: base, altura: altura)
+      print(String(format: "El area del triangulo es: %.6f\n", area))
+    case 4:
+      let radio = pedirDato("Introduce el valor del radio: ")
+      let area = calcularArea(radio: radio)
+      print(String(format: "El area del circulo es: %.6f\n", area))
+    case 5:
+      print("Saliendo del programa. ¡Hasta luego!")
+    default:
+      print("Opcion no valida. Debe ser un numero entre 1 y 5.\n")
+    }
+  }
+
+  // Métodos sobrecargados para cada cálculo
+  private func calcularArea(lado: Double) -> Double {
+    return lado * lado
+  }
+
+  private func calcularArea(lado1: Double, lado2: Double) -> Double {
+    return lado1 * lado2
+  }
+
+  private func calcularArea(base: Double, altura: Double) -> Double {
+    return (base * altura) / 2.0
+  }
+
+  private func calcularArea(radio: Double) -> Double {
+    return Double.pi * radio * radio
+  }
+
+  // Método auxiliar interno para leer valores desde la consola
+  private func pedirDato(_ mensaje: String) -> Double {
+    print(mensaje, terminator: " ")
+    if let texto = readLine()?.trimmingCharacters(in: .whitespacesAndNewlines),
+       let valor = Double(texto) {
+      return valor
+    }
+    return 0.0
+  }
+}
+
+// ---- Ejecución del programa con ciclo ----
+let gestorFiguras = Figura()
+var opcionSeleccionada = 0
+
+repeat {
+  print("\tMenu de areas")
+  print("1.- Area del cuadrado")
+  print("2.- Area del rectangulo")
+  print("3.- Area del triangulo")
+  print("4.- Area del circulo")
+  print("5.- Salir")
+  print("Por favor introduce una opcion (numero):", terminator: " ")
+
+  if let entrada = readLine()?.trimmingCharacters(in: .whitespacesAndNewlines),
+     let opcion = Int(entrada) {
+    opcionSeleccionada = opcion
+    gestorFiguras.atenderFigura(opcion: opcionSeleccionada)
+  } else {
+    opcionSeleccionada = 0
+    print("Entrada invalida. Por favor introduce un numero.\n")
+  }
+} while opcionSeleccionada != 5
